@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playback-connector"
+version = "0.2.0"
+description = "Connects your environment to the Playback app and runs the jobs started from its UI. Outbound HTTPS only; open source so you can read what it sends."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Grapine Intelligence", email = "oss@grapine.ai" }]
+maintainers = [{ name = "Grapine Intelligence", email = "oss@grapine.ai" }]
+keywords = ["agents", "ai", "llm", "testing", "replay", "playback"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["playback>=0.2.0"]
+
+[project.urls]
+Homepage = "https://github.com/grapine-ai/playback-connector"
+Repository = "https://github.com/grapine-ai/playback-connector"
+Issues = "https://github.com/grapine-ai/playback-connector/issues"
+Security = "https://github.com/grapine-ai/playback-connector/blob/main/SECURITY.md"
+
+[project.scripts]
+playback-connector = "playback_connector.connector:entrypoint"
+
+[tool.setuptools.packages.find]
+include = ["playback_connector*"]
