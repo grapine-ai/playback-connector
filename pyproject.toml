@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "playback-connector"
-version = "0.2.0"
+version = "0.2.1"
 description = "Connects your environment to the Playback app and runs the jobs started from its UI. Outbound HTTPS only; open source so you can read what it sends."
 readme = "README.md"
 requires-python = ">=3.10"

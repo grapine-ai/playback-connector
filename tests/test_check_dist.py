@@ -18,7 +18,7 @@ MAX_FILE_BYTES = 1_048_576
 def _metadata(
     *,
     name: str = "playback-connector",
-    version: str = "0.2.0",
+    version: str = "0.2.1",
     license_expression: str = "Apache-2.0",
     requires_python: str = ">=3.10",
     requires_dist: tuple[str, ...] = ("playback>=0.2.0",),
@@ -41,15 +41,15 @@ def _wheel(
     extra_files: dict[str, bytes] | None = None,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
-    filename = directory / "playback_connector-0.2.0-py3-none-any.whl"
+    filename = directory / "playback_connector-0.2.1-py3-none-any.whl"
     with zipfile.ZipFile(filename, "w") as archive:
         archive.writestr("playback_connector/__init__.py", b"\n")
         archive.writestr(
-            "playback_connector-0.2.0.dist-info/METADATA",
+            "playback_connector-0.2.1.dist-info/METADATA",
             (metadata or _metadata()).encode("utf-8"),
         )
-        archive.writestr("playback_connector-0.2.0.dist-info/WHEEL", b"Wheel-Version: 1.0\n")
-        archive.writestr("playback_connector-0.2.0.dist-info/RECORD", b"")
+        archive.writestr("playback_connector-0.2.1.dist-info/WHEEL", b"Wheel-Version: 1.0\n")
+        archive.writestr("playback_connector-0.2.1.dist-info/RECORD", b"")
         for name, contents in (extra_files or {}).items():
             archive.writestr(name, contents)
     return filename
@@ -64,10 +64,10 @@ def _sdist(
     second_root: bool = False,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
-    filename = directory / "playback-connector-0.2.0.tar.gz"
-    root = "playback-connector-0.2.0"
+    filename = directory / "playback-connector-0.2.1.tar.gz"
+    root = "playback-connector-0.2.1"
     entries = {
-        f"{root}/pyproject.toml": b'[project]\nname="playback-connector"\nversion="0.2.0"\n',
+        f"{root}/pyproject.toml": b'[project]\nname="playback-connector"\nversion="0.2.1"\n',
         f"{root}/playback_connector/__init__.py": b"\n",
         **{f"{root}/{name}": contents for name, contents in (extra_files or {}).items()},
     }
